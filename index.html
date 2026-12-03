@@ -1,42 +1,126 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Месяц для себя</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Месяц для себя</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: #f9f3f5;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      padding: 20px 10px;
-    }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f9f3f5;
+  display: flex;
+  justify-content: center;
+  padding: 15px 8px;
+}
 
-    .calendar {
-      width: 100%;
-      max-width: 500px;
-      text-align: center;
-    }
+.calendar {
+  width: 100%;
+  max-width: 500px;
+  position: relative;
+  height: fit-content;
+}
 
-    img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-  </style>
+.ball {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.days {
+  position: absolute;
+  top: 31%;
+  left: 10%;
+  width: 80%;
+  height: 54%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.day-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(5px, 2vw, 11px);
+  width: 100%;
+}
+
+.day {
+  width: clamp(29px, 10vw, 45px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.9);
+  background: rgba(255, 239, 244, 0.88);
+  color: #94747e;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: clamp(12px, 3.5vw, 16px);
+  font-weight: 600;
+}
+</style>
 </head>
 
 <body>
-  <main class="calendar">
-    <img src="i.webp" alt="Новогодний шар">
-  </main>
+
+<div class="calendar">
+  <img class="ball" src="i.webp" alt="Новогодний шар">
+
+  <div class="days">
+    <div class="day-row">
+      <div class="day">1</div>
+      <div class="day">2</div>
+      <div class="day">3</div>
+      <div class="day">4</div>
+      <div class="day">5</div>
+    </div>
+
+    <div class="day-row">
+      <div class="day">6</div>
+      <div class="day">7</div>
+      <div class="day">8</div>
+      <div class="day">9</div>
+      <div class="day">10</div>
+      <div class="day">11</div>
+    </div>
+
+    <div class="day-row">
+      <div class="day">12</div>
+      <div class="day">13</div>
+      <div class="day">14</div>
+      <div class="day">15</div>
+      <div class="day">16</div>
+      <div class="day">17</div>
+      <div class="day">18</div>
+    </div>
+
+    <div class="day-row">
+      <div class="day">19</div>
+      <div class="day">20</div>
+      <div class="day">21</div>
+      <div class="day">22</div>
+      <div class="day">23</div>
+      <div class="day">24</div>
+      <div class="day">25</div>
+    </div>
+
+    <div class="day-row">
+      <div class="day">26</div>
+      <div class="day">27</div>
+      <div class="day">28</div>
+      <div class="day">29</div>
+      <div class="day">30</div>
+      <div class="day">31</div>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>
