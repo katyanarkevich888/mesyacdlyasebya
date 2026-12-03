@@ -18,6 +18,7 @@ body {
   display: flex;
   justify-content: center;
   padding: 10px 4px;
+  font-family: Georgia, serif;
 }
 
 .calendar {
@@ -74,7 +75,7 @@ body {
   font-size: clamp(12px, 3.5vw, 16px);
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s, transform 0.2s;
+  transition: 0.25s;
 }
 
 .day-row .day:first-child,
@@ -87,49 +88,140 @@ body {
   transform: translateY(2px);
 }
 
-.day:hover {
-  background: #f4dce8;
+/* День просмотрен */
+
+.day.viewed {
+  background: rgba(224,190,210,0.95);
+  color: #85566f;
+  border-color: #e8cbdc;
 }
 
-.day:active {
-  transform: scale(0.94);
+/* День в процессе */
+
+.day.active {
+  background: #d66b9d;
+  color: #ffffff;
+  border-color: #f3b3d2;
+  box-shadow: 0 0 7px rgba(214,107,157,0.35);
 }
+
+/* День выполнен */
+
+.day.done {
+  background: transparent;
+  border-color: transparent;
+  color: #94747e;
+  box-shadow: none;
+}
+
+/* Будущие дни */
+
+.day.locked {
+  cursor: default;
+  opacity: 1;
+}
+
+.day:not(.locked):hover {
+  filter: brightness(0.96);
+}
+
+/* Окно карты и задания */
 
 .popup {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(50,35,45,0.45);
+  background: rgba(50,35,45,0.5);
   z-index: 10;
   justify-content: center;
   align-items: center;
-  padding: 20px;
+  padding: 18px;
 }
 
 .popup-content {
   background: #fff9fb;
-  border-radius: 22px;
-  padding: 30px 24px;
+  border-radius: 24px;
+  padding: 24px 20px;
   width: 100%;
-  max-width: 320px;
+  max-width: 350px;
   text-align: center;
+  color: #94747e;
+  box-shadow: 0 10px 40px rgba(60,30,45,0.15);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.card-image {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  max-height: 42vh;
+  object-fit: cover;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #f1dce7, #e5c4d6, #f8edf3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+  color: #987482;
+  font-size: 18px;
+}
+
+/* Временно вместо настоящей метафорической карты */
+
+.card-placeholder {
+  padding: 20px;
+  font-style: italic;
+}
+
+.task-text {
+  font-size: 17px;
+  line-height: 1.6;
+  margin: 20px 0;
+}
+
+.action-button {
+  display: block;
+  width: 100%;
+  border: none;
+  border-radius: 24px;
+  padding: 13px 15px;
+  margin-top: 12px;
+  font-size: 16px;
+  font-family: Georgia, serif;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.action-button:active {
+  transform: scale(0.98);
+}
+
+.start-button {
+  background: #d66b9d;
+  color: white;
+}
+
+.done-button {
+  background: #e5c6d6;
+  color: #80586c;
+}
+
+.close-button {
+  background: #f1e8ed;
   color: #94747e;
 }
 
-.popup-content h2 {
+.back-button {
+  background: transparent;
+  color: #94747e;
+  border: 1px solid #e8d6e0;
+}
+
+h2 {
+  font-weight: normal;
   margin-top: 0;
 }
 
-.close {
-  margin-top: 20px;
-  border: none;
-  border-radius: 20px;
-  padding: 11px 25px;
-  background: #ead4df;
-  color: #80616e;
-  font-size: 15px;
-  cursor: pointer;
-}
 </style>
 </head>
 
@@ -137,85 +229,238 @@ body {
 
 <div class="calendar">
   <img class="ball" src="i.webp" alt="Новогодний шар">
-
-  <div class="days">
-
-    <div class="day-row">
-      <button class="day">1</button>
-      <button class="day">2</button>
-      <button class="day">3</button>
-      <button class="day">4</button>
-      <button class="day">5</button>
-    </div>
-
-    <div class="day-row">
-      <button class="day">6</button>
-      <button class="day">7</button>
-      <button class="day">8</button>
-      <button class="day">9</button>
-      <button class="day">10</button>
-      <button class="day">11</button>
-    </div>
-
-    <div class="day-row">
-      <button class="day">12</button>
-      <button class="day">13</button>
-      <button class="day">14</button>
-      <button class="day">15</button>
-      <button class="day">16</button>
-      <button class="day">17</button>
-      <button class="day">18</button>
-    </div>
-
-    <div class="day-row">
-      <button class="day">19</button>
-      <button class="day">20</button>
-      <button class="day">21</button>
-      <button class="day">22</button>
-      <button class="day">23</button>
-      <button class="day">24</button>
-      <button class="day">25</button>
-    </div>
-
-    <div class="day-row">
-      <button class="day">26</button>
-      <button class="day">27</button>
-      <button class="day">28</button>
-      <button class="day">29</button>
-      <button class="day">30</button>
-      <button class="day">31</button>
-    </div>
-
-  </div>
+  <div class="days" id="days"></div>
 </div>
+
+<!-- Окно карты и задания -->
 
 <div class="popup" id="popup">
   <div class="popup-content">
-    <h2 id="day-title">День 1</h2>
-    <p>Здесь появится метафорическая карта и задание этого дня.</p>
-    <button class="close" onclick="closePopup()">Закрыть</button>
+
+    <!-- Сначала метафорическая карта -->
+
+    <div id="card-screen">
+      <h2 id="card-title">День 1</h2>
+
+      <div class="card-image">
+        <div class="card-placeholder">
+          Здесь будет<br>
+          метафорическая<br>
+          карта
+        </div>
+      </div>
+
+      <button class="action-button start-button" onclick="showTask()">
+        Перейти к заданию
+      </button>
+
+      <button class="action-button back-button" onclick="closePopup()">
+        Закрыть
+      </button>
+    </div>
+
+    <!-- Затем задание -->
+
+    <div id="task-screen" style="display:none">
+      <h2 id="task-title">Задание дня</h2>
+
+      <div class="task-text" id="task-text">
+        Здесь будет задание этого дня.
+      </div>
+
+      <button class="action-button start-button" onclick="setStatus('active')">
+        Начать
+      </button>
+
+      <button class="action-button done-button" onclick="setStatus('done')">
+        Выполнено
+      </button>
+
+      <button class="action-button close-button" onclick="setStatus('viewed')">
+        Закрыть
+      </button>
+    </div>
+
   </div>
 </div>
 
 <script>
-const buttons = document.querySelectorAll('.day');
-const popup = document.getElementById('popup');
-const title = document.getElementById('day-title');
 
-buttons.forEach(button => {
-  button.addEventListener('click', () => {
-    title.textContent = 'День ' + button.textContent;
-    popup.style.display = 'flex';
-  });
+// Текущий выбранный день
+
+let selectedDay = null;
+
+// Сохраняем статусы в браузере
+
+const STORAGE_KEY = "monthForMyselfStatuses";
+
+let statuses = JSON.parse(
+  localStorage.getItem(STORAGE_KEY) || "{}"
+);
+
+// Определяем сегодняшний день
+
+const today = new Date();
+const currentDay = today.getDate();
+
+// Если сайт используется в другом месяце,
+// календарь пока всё равно содержит 31 день.
+
+const daysContainer = document.getElementById("days");
+
+// Количество дней в каждом ряду
+
+const rows = [5, 6, 7, 7, 6];
+
+let dayNumber = 1;
+
+// Создаём календарь
+
+rows.forEach(count => {
+
+  const row = document.createElement("div");
+  row.className = "day-row";
+
+  for (let i = 0; i < count; i++) {
+
+    const button = document.createElement("button");
+
+    button.className = "day";
+    button.textContent = dayNumber;
+
+    if (dayNumber > currentDay) {
+      button.classList.add("locked");
+      button.disabled = true;
+    }
+
+    button.addEventListener("click", () => {
+      if (dayNumber <= currentDay) {
+        openDay(Number(button.textContent));
+      }
+    });
+
+    row.appendChild(button);
+
+    dayNumber++;
+  }
+
+  daysContainer.appendChild(row);
 });
 
-function closePopup() {
-  popup.style.display = 'none';
+// Обновляем цвет дней согласно статусу
+
+function updateCalendar() {
+
+  const buttons = document.querySelectorAll(".day");
+
+  buttons.forEach(button => {
+
+    const day = Number(button.textContent);
+    const status = statuses[day];
+
+    button.classList.remove("viewed", "active", "done");
+
+    if (status === "viewed") {
+      button.classList.add("viewed");
+    }
+
+    if (status === "active") {
+      button.classList.add("active");
+    }
+
+    if (status === "done") {
+      button.classList.add("done");
+    }
+
+  });
 }
 
-popup.addEventListener('click', event => {
-  if (event.target === popup) closePopup();
+// Открываем день
+
+function openDay(day) {
+
+  selectedDay = day;
+
+  document.getElementById("card-title").textContent =
+    "День " + day;
+
+  document.getElementById("task-title").textContent =
+    "Задание дня " + day;
+
+  document.getElementById("card-screen").style.display = "block";
+  document.getElementById("task-screen").style.display = "none";
+
+  document.getElementById("popup").style.display = "flex";
+}
+
+// Переходим от карты к заданию
+
+function showTask() {
+
+  document.getElementById("card-screen").style.display = "none";
+  document.getElementById("task-screen").style.display = "block";
+
+  document.getElementById("task-text").textContent =
+    "Это тестовое задание дня " + selectedDay +
+    ". Позже здесь появится настоящее задание для твоего проекта.";
+}
+
+// Сохраняем статус дня
+
+function setStatus(status) {
+
+  if (selectedDay === null) return;
+
+  statuses[selectedDay] = status;
+
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify(statuses)
+  );
+
+  updateCalendar();
+
+  closePopup();
+}
+
+// Закрываем окно
+
+function closePopup() {
+
+  // Если день ещё не имеет статуса,
+  // отмечаем его как просмотренный.
+
+  if (selectedDay !== null && !statuses[selectedDay]) {
+
+    statuses[selectedDay] = "viewed";
+
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(statuses)
+    );
+
+    updateCalendar();
+  }
+
+  document.getElementById("popup").style.display = "none";
+
+  selectedDay = null;
+}
+
+// Закрытие по нажатию на затемнённый фон
+
+document.getElementById("popup").addEventListener("click", event => {
+
+  if (event.target === document.getElementById("popup")) {
+    closePopup();
+  }
+
 });
+
+// Первоначальная отрисовка
+
+updateCalendar();
+
 </script>
 
 </body>
