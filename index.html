@@ -4,7 +4,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Месяц для себя</title>
 
 <style>
@@ -18,7 +17,7 @@ body {
   background: #f9f3f5;
   display: flex;
   justify-content: center;
-  padding: 22px 10px 35px;
+  padding: 15px 8px 35px;
   font-family: Georgia, serif;
   color: #94747e;
 }
@@ -28,35 +27,7 @@ body {
   max-width: 500px;
 }
 
-/* Название месяца */
-
-.header {
-  text-align: center;
-  margin-bottom: 15px;
-}
-
-.brand {
-  font-size: 12px;
-  letter-spacing: 3px;
-  color: #b49aaa;
-  margin-bottom: 8px;
-}
-
-.month-title {
-  font-size: clamp(30px, 8vw, 40px);
-  font-weight: normal;
-  margin: 0;
-  color: #936c83;
-}
-
-.month-subtitle {
-  font-size: 14px;
-  font-style: italic;
-  color: #b49aaa;
-  margin-top: 8px;
-}
-
-/* Шар с календарём */
+/* Календарь */
 
 .calendar {
   width: 100%;
@@ -70,59 +41,98 @@ body {
   height: auto;
 }
 
-/* Календарная сетка поверх шара */
+/* Вся календарная композиция поверх шара */
 
 .calendar-content {
   position: absolute;
-  top: 35%;
-  left: 6%;
-  width: 88%;
-  height: 48%;
+  top: 23%;
+  left: 7%;
+  width: 86%;
+  height: 57%;
+
   display: flex;
   flex-direction: column;
-}
-
-.weekdays,
-.days-grid {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  justify-items: center;
   align-items: center;
 }
 
+/* Название проекта и месяца */
+
+.calendar-heading {
+  text-align: center;
+  width: 100%;
+  margin-bottom: 5%;
+  flex-shrink: 0;
+}
+
+.project-name {
+  font-size: clamp(12px, 3.5vw, 16px);
+  letter-spacing: 1.5px;
+  color: #98768b;
+  margin-bottom: 5px;
+}
+
+.month-title {
+  font-size: clamp(23px, 6.5vw, 32px);
+  font-weight: normal;
+  color: #8d657d;
+  margin: 0;
+}
+
+/* Дни недели */
+
 .weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  width: 100%;
+  justify-items: center;
+  align-items: center;
   margin-bottom: 3%;
   flex-shrink: 0;
 }
 
 .weekday {
-  font-size: clamp(9px, 2.6vw, 13px);
-  color: #a58295;
+  font-size: clamp(10px, 2.7vw, 13px);
+  color: #98768b;
   text-align: center;
   font-weight: normal;
 }
 
+/* Сетка чисел */
+
 .days-grid {
-  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   grid-template-rows: repeat(6, minmax(0, 1fr));
+  width: 100%;
+  flex: 1;
   min-height: 0;
+  justify-items: center;
+  align-items: center;
 }
+
+/* Кружки календаря */
 
 .day {
   width: clamp(25px, 6.5vw, 34px);
   max-width: 100%;
   aspect-ratio: 1;
+
   padding: 0;
   border-radius: 50%;
   border: 1px solid rgba(255,255,255,0.95);
-  background: rgba(255,239,244,0.91);
+
+  background: rgba(255,239,244,0.92);
   color: #94747e;
+
   display: flex;
   justify-content: center;
   align-items: center;
+
   font-size: clamp(11px, 3vw, 15px);
   font-weight: 600;
+
   cursor: pointer;
+
   transition:
     background 0.25s,
     color 0.25s,
@@ -134,7 +144,7 @@ body {
   transform: scale(1.08);
 }
 
-/* Просмотрен */
+/* День просмотрен */
 
 .day.viewed {
   background: rgba(224,190,210,0.95);
@@ -142,7 +152,7 @@ body {
   border-color: #e8cbdc;
 }
 
-/* Начат */
+/* День в процессе */
 
 .day.active {
   background: #d66b9d;
@@ -151,7 +161,7 @@ body {
   box-shadow: 0 0 7px rgba(214,107,157,0.35);
 }
 
-/* Выполнен */
+/* День выполнен */
 
 .day.done {
   background: transparent;
@@ -167,14 +177,16 @@ body {
   opacity: 0.65;
 }
 
-/* Легенда */
+/* Расшифровка цветов */
 
 .legend {
-  margin-top: 12px;
+  margin-top: 15px;
   padding: 20px 17px;
-  background: rgba(255,250,252,0.88);
+
+  background: rgba(255,250,252,0.9);
   border: 1px solid #f0e2e9;
   border-radius: 20px;
+
   box-shadow: 0 5px 20px rgba(130,90,110,0.05);
 }
 
@@ -335,10 +347,29 @@ h2 {
   margin-top: 0;
 }
 
-@media (max-width: 350px) {
+/* Мобильная адаптация */
+
+@media (max-width: 360px) {
   .calendar-content {
-    top: 34%;
-    height: 49%;
+    top: 22%;
+    height: 58%;
+  }
+
+  .calendar-heading {
+    margin-bottom: 4%;
+  }
+
+  .month-title {
+    font-size: 23px;
+  }
+
+  .weekday {
+    font-size: 10px;
+  }
+
+  .day {
+    width: 25px;
+    font-size: 11px;
   }
 
   .legend {
@@ -352,23 +383,22 @@ h2 {
 
 <div class="app">
 
-  <!-- Название месяца -->
-
-  <div class="header">
-    <div class="brand">ВРЕМЯ ДЛЯ СЕБЯ</div>
-    <h1 class="month-title" id="month-title">Декабрь</h1>
-    <div class="month-subtitle" id="month-subtitle">
-      Месяц завершения и новых начал
-    </div>
-  </div>
-
-  <!-- Календарь на шаре -->
+  <!-- Шар с календарём -->
 
   <div class="calendar">
 
-    <img class="ball" src="i.webp" alt="Новогодний шар">
+    <img class="ball" src="i.webp" alt="Календарь Месяц для себя">
 
     <div class="calendar-content">
+
+      <!-- Название -->
+
+      <div class="calendar-heading">
+        <div class="project-name">Месяц для себя</div>
+        <h1 class="month-title" id="month-title">Декабрь 2026</h1>
+      </div>
+
+      <!-- Дни недели -->
 
       <div class="weekdays">
         <div class="weekday">Пн</div>
@@ -379,6 +409,8 @@ h2 {
         <div class="weekday">Сб</div>
         <div class="weekday">Вс</div>
       </div>
+
+      <!-- Числа календаря -->
 
       <div class="days-grid" id="days"></div>
 
@@ -417,7 +449,9 @@ h2 {
     </div>
 
     <div class="legend-item">
-      <div class="legend-circle done"></div>
+      <div class="legend-circle done">
+        <span style="display:flex;align-items:center;justify-content:center;height:100%;font-size:12px;">7</span>
+      </div>
       <div class="legend-text">
         <strong>День прожит с пользой</strong>
         <span>Задание выполнено. Кружок стал прозрачным, оставив только номер дня.</span>
@@ -489,10 +523,9 @@ h2 {
 <script>
 (function() {
 
-  // Текущий месяц и год
+  // Текущая дата
 
   const today = new Date();
-
   const currentDay = today.getDate();
   const currentMonth = today.getMonth();
   const currentYear = today.getFullYear();
@@ -514,15 +547,13 @@ h2 {
     0
   ).getDate();
 
-  // Первый день месяца.
-  // В JavaScript воскресенье = 0.
-  // Переводим в формат: понедельник = 0.
+  // Понедельник = 0, воскресенье = 6
 
   const firstWeekday = (
     new Date(currentYear, currentMonth, 1).getDay() + 6
   ) % 7;
 
-  // Сохранение прогресса отдельно по месяцам
+  // Прогресс хранится отдельно для каждого месяца
 
   const STORAGE_KEY =
     "monthForMyself_" + currentYear + "_" + (currentMonth + 1);
@@ -543,24 +574,21 @@ h2 {
   const cardScreen = document.getElementById("card-screen");
   const taskScreen = document.getElementById("task-screen");
 
-  // Создаём настоящую календарную сетку
+  // Создаём календарь
 
   function createCalendar() {
 
     daysContainer.innerHTML = "";
 
-    // Всегда создаём 6 рядов, чтобы сетка не меняла форму
-
     for (let cell = 0; cell < 42; cell++) {
 
       const dayNumber = cell - firstWeekday + 1;
-
       const button = document.createElement("button");
 
       button.type = "button";
       button.className = "day";
 
-      // Пустые ячейки до и после месяца
+      // Пустые ячейки календаря
 
       if (dayNumber < 1 || dayNumber > daysInMonth) {
 
@@ -572,7 +600,7 @@ h2 {
         button.textContent = dayNumber;
         button.dataset.day = dayNumber;
 
-        // Будущие дни заблокированы
+        // Будущие дни закрыты
 
         if (dayNumber > currentDay) {
           button.classList.add("locked");
@@ -587,7 +615,7 @@ h2 {
 
   }
 
-  // Обновляем цвета согласно статусу
+  // Обновление цветов
 
   function updateCalendar() {
 
@@ -616,7 +644,7 @@ h2 {
 
   }
 
-  // Сохраняем статус
+  // Сохранение статуса
 
   function saveStatus(status) {
 
@@ -630,16 +658,16 @@ h2 {
     );
 
     updateCalendar();
-
     closePopup();
 
   }
 
-  // Закрываем окно, сохраняя текущий прогресс
+  // Закрытие окна с сохранением просмотра
 
   function closeWithoutChangingStatus() {
 
     if (selectedDay !== null && !statuses[selectedDay]) {
+
       statuses[selectedDay] = "viewed";
 
       localStorage.setItem(
@@ -648,13 +676,14 @@ h2 {
       );
 
       updateCalendar();
+
     }
 
     closePopup();
 
   }
 
-  // Открываем день
+  // Открытие дня
 
   function openDay(day) {
 
@@ -677,14 +706,14 @@ h2 {
 
   }
 
-  // Закрываем окно
+  // Закрытие окна
 
   function closePopup() {
     popup.style.display = "none";
     selectedDay = null;
   }
 
-  // Нажатие на день календаря
+  // Клик по календарю
 
   daysContainer.addEventListener("click", function(event) {
 
@@ -700,7 +729,7 @@ h2 {
 
   });
 
-  // Переходим от карты к заданию
+  // Переход к заданию
 
   document.getElementById("show-task").addEventListener("click", function() {
 
@@ -733,7 +762,7 @@ h2 {
     closeWithoutChangingStatus();
   });
 
-  // Закрытие по нажатию на затемнённый фон
+  // Закрытие по фону
 
   popup.addEventListener("click", function(event) {
 
@@ -743,7 +772,7 @@ h2 {
 
   });
 
-  // Первоначальная отрисовка
+  // Запуск
 
   createCalendar();
   updateCalendar();
