@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Месяц для себя</title>
 
 <style>
@@ -17,30 +18,27 @@ body {
   background: #f9f3f5;
   display: flex;
   justify-content: center;
-  padding: 12px 6px 35px;
-  font-family: Georgia, serif;
-  color: #94747e;
+  align-items: flex-start;
+  padding: 20px 10px 35px;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #76565f;
 }
 
-.app {
+.calendar-wrapper {
   width: 100%;
-  max-width: 500px;
+  max-width: 470px;
 }
 
-/* Шар */
-
-.calendar {
-  width: 100%;
+.ornament {
   position: relative;
+  width: 100%;
 }
 
-.ball {
+.ornament-image {
   display: block;
   width: 100%;
   height: auto;
 }
-
-/* Композиция поверх изображения */
 
 .calendar-content {
   position: absolute;
@@ -48,353 +46,251 @@ body {
   left: 7%;
   width: 86%;
   height: 83%;
-
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-/* Название проекта и месяца — у самого верха шара */
-
-.calendar-heading {
-  text-align: center;
+.main-title {
   width: 100%;
-  flex-shrink: 0;
-}
-
-.project-name {
-  font-size: clamp(13px, 3.6vw, 17px);
-  letter-spacing: 1.2px;
-  color: #98768b;
-  margin-bottom: 5px;
+  text-align: center;
+  font-size: clamp(20px, 5vw, 29px);
+  color: #805c64;
+  font-weight: normal;
+  margin: 0;
+  line-height: 1.15;
+  text-shadow: 0 1px 5px rgba(255,255,255,0.6);
 }
 
 .month-title {
-  font-size: clamp(24px, 6.5vw, 33px);
+  width: 100%;
+  text-align: center;
+  font-size: clamp(15px, 3.8vw, 21px);
+  color: #9a747c;
+  margin-top: 5px;
   font-weight: normal;
-  color: #8d657d;
-  margin: 0;
 }
 
-/* Календарь расположен ниже заголовка,
-   ближе к центральной части шара */
+/* КАЛЕНДАРЬ — опущен ниже заголовка */
 
 .calendar-table {
   width: 100%;
-  margin-top: 13%;
+  margin-top: 21%;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-/* Дни недели */
-
 .weekdays {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
   width: 100%;
-  justify-items: center;
-  align-items: center;
-  margin-bottom: 10px;
-}
-
-.weekday {
-  font-size: clamp(10px, 2.7vw, 13px);
-  color: #98768b;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
   text-align: center;
-  font-weight: normal;
+  margin-bottom: 8px;
+  color: #98747c;
+  font-size: clamp(10px, 2.8vw, 14px);
 }
-
-/* Сетка чисел */
 
 .days-grid {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  grid-template-rows: repeat(6, minmax(0, 1fr));
-
   width: 100%;
   height: clamp(180px, 43vw, 225px);
-
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(6, 1fr);
   justify-items: center;
   align-items: center;
 }
 
-/* Кружки календаря */
-
 .day {
-  width: clamp(25px, 6.5vw, 34px);
-  max-width: 100%;
-  aspect-ratio: 1;
-
-  padding: 0;
+  width: clamp(27px, 7vw, 35px);
+  height: clamp(27px, 7vw, 35px);
   border-radius: 50%;
-  border: 1px solid rgba(255,255,255,0.95);
-
-  background: rgba(255,239,244,0.92);
-  color: #94747e;
-
+  border: none;
+  background: rgba(255, 239, 244, 0.88);
+  color: #9a707c;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(12px, 3.2vw, 16px);
   display: flex;
   justify-content: center;
   align-items: center;
-
-  font-size: clamp(11px, 3vw, 15px);
-  font-weight: 600;
-
   cursor: pointer;
-
-  transition:
-    background 0.25s,
-    color 0.25s,
-    box-shadow 0.25s,
-    transform 0.2s;
+  transition: background 0.2s, transform 0.2s;
+  padding: 0;
 }
 
-.day:not(.locked):hover {
-  transform: scale(1.08);
+.day:active {
+  transform: scale(0.94);
 }
-
-/* Просмотрен */
-
-.day.viewed {
-  background: rgba(224,190,210,0.95);
-  color: #85566f;
-  border-color: #e8cbdc;
-}
-
-/* Начат */
-
-.day.active {
-  background: #d66b9d;
-  color: #ffffff;
-  border-color: #f3b3d2;
-  box-shadow: 0 0 7px rgba(214,107,157,0.35);
-}
-
-/* Выполнен — прозрачный кружок */
-
-.day.done {
-  background: transparent;
-  border-color: transparent;
-  color: #94747e;
-  box-shadow: none;
-}
-
-/* Будущие дни */
 
 .day.locked {
+  opacity: 0.38;
   cursor: default;
-  opacity: 0.65;
 }
 
-/* Легенда цветов */
+.day.viewed {
+  background: rgba(218, 164, 184, 0.9);
+  color: #fffafc;
+}
+
+.day.started {
+  background: #c65e87;
+  color: white;
+  box-shadow: 0 0 7px rgba(198, 94, 135, 0.35);
+}
+
+.day.completed {
+  background: transparent;
+  border: none;
+  color: #805c64;
+  font-weight: bold;
+}
+
+/* ЛЕГЕНДА */
 
 .legend {
-  margin-top: 15px;
-  padding: 20px 17px;
-
-  background: rgba(255,250,252,0.9);
-  border: 1px solid #f0e2e9;
-  border-radius: 20px;
-
-  box-shadow: 0 5px 20px rgba(130,90,110,0.05);
-}
-
-.legend-title {
-  text-align: center;
-  font-size: 19px;
-  font-weight: normal;
-  margin: 0 0 18px;
-  color: #936c83;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 13px;
+  padding: 14px 8px 0;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  color: #8b7279;
 }
 
 .legend-item {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 15px;
-}
-
-.legend-item:last-child {
-  margin-bottom: 0;
+  gap: 5px;
 }
 
 .legend-circle {
-  flex: 0 0 27px;
-  width: 27px;
-  height: 27px;
+  width: 13px;
+  height: 13px;
   border-radius: 50%;
-  border: 1px solid rgba(255,255,255,0.95);
+  display: inline-block;
+  flex-shrink: 0;
 }
 
-.legend-circle.unopened {
-  background: rgba(255,239,244,0.95);
+.legend-open {
+  background: rgba(255, 239, 244, 0.95);
 }
 
-.legend-circle.viewed {
-  background: rgba(224,190,210,0.95);
+.legend-viewed {
+  background: rgba(218, 164, 184, 0.95);
 }
 
-.legend-circle.active {
-  background: #d66b9d;
-  box-shadow: 0 0 7px rgba(214,107,157,0.3);
+.legend-started {
+  background: #c65e87;
 }
 
-.legend-circle.done {
+.legend-completed {
   background: transparent;
-  border-color: transparent;
+  border: 1px solid #805c64;
 }
 
-.legend-text {
-  font-size: 14px;
-  line-height: 1.45;
-}
+/* ОКНО ЗАДАНИЯ */
 
-.legend-text strong {
-  display: block;
-  font-weight: normal;
-  color: #936c83;
-  margin-bottom: 2px;
-}
-
-.legend-text span {
-  color: #ab91a0;
-  font-size: 13px;
-}
-
-/* Окно дня */
-
-.popup {
-  display: none;
+.modal {
   position: fixed;
   inset: 0;
-  background: rgba(50,35,45,0.5);
-  z-index: 100;
+  background: rgba(63, 43, 51, 0.52);
+  display: none;
   justify-content: center;
   align-items: center;
   padding: 18px;
+  z-index: 10;
+  overflow-y: auto;
 }
 
-.popup-content {
-  background: #fff9fb;
-  border-radius: 24px;
-  padding: 24px 20px;
+.modal.show {
+  display: flex;
+}
+
+.modal-card {
+  background: #fff8fa;
   width: 100%;
-  max-width: 350px;
+  max-width: 390px;
+  border-radius: 22px;
+  padding: 22px 20px;
+  box-shadow: 0 10px 40px rgba(50, 30, 40, 0.2);
   text-align: center;
-  color: #94747e;
-  box-shadow: 0 10px 40px rgba(60,30,45,0.15);
   max-height: 90vh;
   overflow-y: auto;
 }
 
-.card-image {
-  width: 100%;
-  aspect-ratio: 9 / 16;
-  max-height: 42vh;
-  border-radius: 18px;
-  background: linear-gradient(145deg, #f1dce7, #e5c4d6, #f8edf3);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-bottom: 20px;
-  color: #987482;
-  font-size: 18px;
-  overflow: hidden;
+.modal-day {
+  font-size: 14px;
+  color: #ad8290;
+  margin-bottom: 12px;
 }
 
-.card-placeholder {
-  padding: 20px;
-  font-style: italic;
+.metaphor-image {
+  width: 100%;
+  max-width: 250px;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border-radius: 15px;
+  margin: 0 auto 15px;
+  display: block;
+  background: #f1e2e8;
+}
+
+.task-title {
+  font-size: 22px;
+  font-weight: normal;
+  color: #805c64;
+  margin: 10px 0;
 }
 
 .task-text {
-  font-size: 17px;
-  line-height: 1.6;
-  margin: 20px 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #76565f;
+  margin: 12px 0 20px;
+  white-space: pre-line;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
 }
 
 .action-button {
-  display: block;
-  width: 100%;
   border: none;
-  border-radius: 24px;
+  border-radius: 30px;
   padding: 13px 15px;
-  margin-top: 12px;
+  font-family: Georgia, "Times New Roman", serif;
   font-size: 16px;
-  font-family: Georgia, serif;
   cursor: pointer;
   transition: opacity 0.2s;
 }
 
-.action-button:hover {
-  opacity: 0.85;
+.action-button:active {
+  opacity: 0.8;
 }
 
 .start-button {
-  background: #d66b9d;
+  background: #d7a1b5;
   color: white;
 }
 
-.done-button {
-  background: #e5c6d6;
-  color: #80586c;
+.complete-button {
+  background: #bd6387;
+  color: white;
 }
 
 .close-button {
-  background: #f1e8ed;
-  color: #94747e;
+  background: #f0dfe5;
+  color: #805c64;
 }
 
-.back-button {
-  background: transparent;
-  color: #94747e;
-  border: 1px solid #e8d6e0;
-}
+/* АДАПТАЦИЯ */
 
-h2 {
-  font-weight: normal;
-  margin-top: 0;
-}
-
-/* Адаптация для маленьких экранов */
-
-@media (max-width: 360px) {
-  .calendar-content {
-    top: 3%;
-    height: 84%;
-  }
-
-  .project-name {
-    font-size: 12px;
-  }
-
-  .month-title {
-    font-size: 24px;
-  }
-
-  .calendar-table {
-    margin-top: 12%;
-  }
-
-  .weekdays {
-    margin-bottom: 7px;
-  }
-
-  .weekday {
-    font-size: 10px;
-  }
-
-  .days-grid {
-    height: 180px;
-  }
-
-  .day {
-    width: 25px;
-    font-size: 11px;
-  }
-
-  .legend {
-    padding: 16px 12px;
+@media (min-width: 600px) {
+  .calendar-wrapper {
+    max-width: 470px;
   }
 }
 </style>
@@ -402,134 +298,116 @@ h2 {
 
 <body>
 
-<div class="app">
+<div class="calendar-wrapper">
 
-  <!-- Календарь на шаре -->
+  <div class="ornament">
 
-  <div class="calendar">
-
-    <img class="ball" src="i.webp" alt="Календарь Месяц для себя">
+    <img
+      src="i.webp"
+      class="ornament-image"
+      alt="Новогодний шар"
+    >
 
     <div class="calendar-content">
 
-      <!-- Название в верхней части изображения -->
+      <h1 class="main-title">Месяц для себя</h1>
 
-      <div class="calendar-heading">
-        <div class="project-name">Месяц для себя</div>
-        <h1 class="month-title" id="month-title">Декабрь 2026</h1>
+      <div class="month-title" id="monthTitle">
+        Декабрь 2026
       </div>
-
-      <!-- Календарная сетка в центральной части шара -->
 
       <div class="calendar-table">
 
         <div class="weekdays">
-          <div class="weekday">Пн</div>
-          <div class="weekday">Вт</div>
-          <div class="weekday">Ср</div>
-          <div class="weekday">Чт</div>
-          <div class="weekday">Пт</div>
-          <div class="weekday">Сб</div>
-          <div class="weekday">Вс</div>
+          <div>Пн</div>
+          <div>Вт</div>
+          <div>Ср</div>
+          <div>Чт</div>
+          <div>Пт</div>
+          <div>Сб</div>
+          <div>Вс</div>
         </div>
 
-        <div class="days-grid" id="days"></div>
+        <div class="days-grid" id="daysGrid"></div>
 
       </div>
 
     </div>
 
   </div>
-
-  <!-- Расшифровка цветов -->
 
   <div class="legend">
 
-    <h2 class="legend-title">Твой путь в этом месяце</h2>
-
     <div class="legend-item">
-      <div class="legend-circle unopened"></div>
-      <div class="legend-text">
-        <strong>День впереди</strong>
-        <span>Возможность уделить время себе и сделать маленький шаг навстречу себе.</span>
-      </div>
+      <span class="legend-circle legend-open"></span>
+      <span>Открытый день</span>
     </div>
 
     <div class="legend-item">
-      <div class="legend-circle viewed"></div>
-      <div class="legend-text">
-        <strong>День открыт</strong>
-        <span>Ты познакомилась с заданием. Когда будешь готова, можешь вернуться к нему.</span>
-      </div>
+      <span class="legend-circle legend-viewed"></span>
+      <span>Просмотрен</span>
     </div>
 
     <div class="legend-item">
-      <div class="legend-circle active"></div>
-      <div class="legend-text">
-        <strong>Путь начат</strong>
-        <span>Ты приступила к заданию. Продолжай в своём темпе, без спешки.</span>
-      </div>
+      <span class="legend-circle legend-started"></span>
+      <span>В процессе</span>
     </div>
 
     <div class="legend-item">
-      <div class="legend-circle done">
-        <span style="display:flex;align-items:center;justify-content:center;height:100%;font-size:12px;">7</span>
-      </div>
-      <div class="legend-text">
-        <strong>День прожит с пользой</strong>
-        <span>Задание выполнено. Кружок стал прозрачным, оставив только номер дня.</span>
-      </div>
+      <span class="legend-circle legend-completed"></span>
+      <span>Выполнено</span>
     </div>
 
   </div>
 
 </div>
 
-<!-- Окно карты и задания -->
 
-<div class="popup" id="popup">
+<!-- ОКНО ЗАДАНИЯ -->
 
-  <div class="popup-content">
+<div class="modal" id="taskModal">
 
-    <div id="card-screen">
+  <div class="modal-card">
 
-      <h2 id="card-title">День 1</h2>
+    <div class="modal-day" id="modalDay"></div>
 
-      <div class="card-image">
-        <div class="card-placeholder">
-          Здесь будет<br>
-          метафорическая<br>
-          карта
-        </div>
-      </div>
+    <img
+      class="metaphor-image"
+      id="metaphorImage"
+      src=""
+      alt="Метафорическая карта"
+      style="display:none"
+    >
 
-      <button class="action-button start-button" id="show-task">
-        Перейти к заданию
-      </button>
+    <h2 class="task-title" id="taskTitle">
+      Задание дня
+    </h2>
 
-      <button class="action-button back-button" id="close-card">
-        Закрыть
-      </button>
-
+    <div class="task-text" id="taskText">
+      Здесь будет текст задания.
     </div>
 
-    <div id="task-screen" style="display:none">
+    <div class="buttons">
 
-      <h2 id="task-title">Задание дня</h2>
-
-      <div class="task-text" id="task-text">
-        Здесь будет задание этого дня.
-      </div>
-
-      <button class="action-button start-button" id="start-day">
+      <button
+        class="action-button start-button"
+        id="startButton"
+        onclick="saveStatus('started')"
+      >
         Начать
       </button>
 
-      <button class="action-button done-button" id="done-day">
+      <button
+        class="action-button complete-button"
+        onclick="saveStatus('completed')"
+      >
         Выполнено
       </button>
 
-      <button class="action-button close-button" id="close-day">
+      <button
+        class="action-button close-button"
+        onclick="closeModal()"
+      >
         Закрыть
       </button>
 
@@ -539,260 +417,279 @@ h2 {
 
 </div>
 
+
 <script>
-(function() {
 
-  // Текущая дата
+// ТЕКУЩАЯ ДАТА
 
-  const today = new Date();
-  const currentDay = today.getDate();
-  const currentMonth = today.getMonth();
-  const currentYear = today.getFullYear();
+const today = new Date();
 
-  const monthNames = [
-    "Январь", "Февраль", "Март", "Апрель",
-    "Май", "Июнь", "Июль", "Август",
-    "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"
-  ];
+const currentYear = today.getFullYear();
+const currentMonth = today.getMonth();
+const currentDay = today.getDate();
 
-  document.getElementById("month-title").textContent =
-    monthNames[currentMonth] + " " + currentYear;
+const monthNames = [
+  "Январь",
+  "Февраль",
+  "Март",
+  "Апрель",
+  "Май",
+  "Июнь",
+  "Июль",
+  "Август",
+  "Сентябрь",
+  "Октябрь",
+  "Ноябрь",
+  "Декабрь"
+];
 
-  // Количество дней в месяце
+document.getElementById("monthTitle").textContent =
+  monthNames[currentMonth] + " " + currentYear;
 
-  const daysInMonth = new Date(
-    currentYear,
-    currentMonth + 1,
-    0
-  ).getDate();
 
-  // Понедельник = 0, воскресенье = 6
+// КОЛИЧЕСТВО ДНЕЙ В МЕСЯЦЕ
 
-  const firstWeekday = (
-    new Date(currentYear, currentMonth, 1).getDay() + 6
-  ) % 7;
+const daysInMonth = new Date(
+  currentYear,
+  currentMonth + 1,
+  0
+).getDate();
 
-  // Прогресс отдельно для каждого месяца
 
-  const STORAGE_KEY =
-    "monthForMyself_" + currentYear + "_" + (currentMonth + 1);
+// ПЕРВЫЙ ДЕНЬ МЕСЯЦА
+// Понедельник = 0, воскресенье = 6
 
-  let statuses = {};
+let firstWeekday = new Date(
+  currentYear,
+  currentMonth,
+  1
+).getDay();
 
-  try {
-    statuses = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
-  } catch (error) {
-    statuses = {};
+firstWeekday = (firstWeekday + 6) % 7;
+
+
+// СОХРАНЕНИЕ СТАТУСОВ
+
+const storageKey =
+  "monthForMyself_" + currentYear + "_" + currentMonth;
+
+let statuses = JSON.parse(
+  localStorage.getItem(storageKey) || "{}"
+);
+
+
+// ДАННЫЕ ЗАДАНИЙ
+// Здесь позже можно заменить тексты и добавить свои картинки.
+
+const tasks = {
+
+  1: {
+    title: "Начни с себя",
+    text: "Найди сегодня немного времени только для себя. Подумай, чего тебе сейчас больше всего хочется: отдыха, вдохновения, тишины или новых впечатлений.",
+    image: ""
+  },
+
+  2: {
+    title: "Заметь хорошее",
+    text: "Вспомни три приятных момента, которые случились с тобой за последнее время. Даже если они совсем маленькие.",
+    image: ""
+  },
+
+  3: {
+    title: "Маленькая радость",
+    text: "Сделай сегодня что-нибудь приятное для себя. Не потому, что заслужила, а просто потому, что ты есть.",
+    image: ""
   }
 
-  let selectedDay = null;
+};
 
-  const daysContainer = document.getElementById("days");
-  const popup = document.getElementById("popup");
 
-  const cardScreen = document.getElementById("card-screen");
-  const taskScreen = document.getElementById("task-screen");
+// СОЗДАНИЕ КАЛЕНДАРЯ
 
-  // Создание календаря
+const daysGrid = document.getElementById("daysGrid");
 
-  function createCalendar() {
 
-    daysContainer.innerHTML = "";
+// Пустые ячейки перед первым числом
 
-    for (let cell = 0; cell < 42; cell++) {
+for (let i = 0; i < firstWeekday; i++) {
 
-      const dayNumber = cell - firstWeekday + 1;
-      const button = document.createElement("button");
+  const empty = document.createElement("div");
 
-      button.type = "button";
-      button.className = "day";
+  daysGrid.appendChild(empty);
 
-      if (dayNumber < 1 || dayNumber > daysInMonth) {
+}
 
-        button.style.visibility = "hidden";
-        button.disabled = true;
 
-      } else {
+// Кнопки дней
 
-        button.textContent = dayNumber;
-        button.dataset.day = dayNumber;
+for (let day = 1; day <= daysInMonth; day++) {
 
-        if (dayNumber > currentDay) {
-          button.classList.add("locked");
-          button.disabled = true;
-        }
+  const button = document.createElement("button");
 
-      }
+  button.className = "day";
+  button.textContent = day;
 
-      daysContainer.appendChild(button);
+  const isFuture = day > currentDay;
 
-    }
-
+  if (isFuture) {
+    button.classList.add("locked");
+    button.disabled = true;
   }
 
-  // Обновление цветов
+  if (statuses[day] === "viewed") {
+    button.classList.add("viewed");
+  }
 
-  function updateCalendar() {
+  if (statuses[day] === "started") {
+    button.classList.add("started");
+  }
 
-    const buttons = document.querySelectorAll(".day");
+  if (statuses[day] === "completed") {
+    button.classList.add("completed");
+  }
 
-    buttons.forEach(function(button) {
+  if (!isFuture) {
 
-      const day = Number(button.dataset.day);
-      const status = statuses[day];
-
-      button.classList.remove("viewed", "active", "done");
-
-      if (status === "viewed") {
-        button.classList.add("viewed");
-      }
-
-      if (status === "active") {
-        button.classList.add("active");
-      }
-
-      if (status === "done") {
-        button.classList.add("done");
-      }
-
+    button.addEventListener("click", function() {
+      openTask(day);
     });
 
   }
 
-  // Сохранение статуса
+  daysGrid.appendChild(button);
 
-  function saveStatus(status) {
+}
 
-    if (selectedDay === null) return;
 
-    statuses[selectedDay] = status;
+// ОТКРЫТИЕ ЗАДАНИЯ
 
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(statuses)
+let selectedDay = null;
+
+function openTask(day) {
+
+  selectedDay = day;
+
+  if (!statuses[day]) {
+    statuses[day] = "viewed";
+    saveStatuses();
+    updateCalendar();
+  }
+
+  const task = tasks[day] || {
+    title: "Твоё задание дня",
+    text: "Здесь появится задание этого дня. Позволь себе немного времени для размышлений, творчества или приятного действия.",
+    image: ""
+  };
+
+  document.getElementById("modalDay").textContent =
+    monthNames[currentMonth] + ", день " + day;
+
+  document.getElementById("taskTitle").textContent =
+    task.title;
+
+  document.getElementById("taskText").textContent =
+    task.text;
+
+  const image = document.getElementById("metaphorImage");
+
+  if (task.image) {
+
+    image.src = task.image;
+    image.style.display = "block";
+
+  } else {
+
+    image.style.display = "none";
+
+  }
+
+  document.getElementById("taskModal").classList.add("show");
+
+}
+
+
+// СОХРАНЕНИЕ СТАТУСА
+
+function saveStatus(status) {
+
+  if (selectedDay === null) return;
+
+  statuses[selectedDay] = status;
+
+  saveStatuses();
+  updateCalendar();
+  closeModal();
+
+}
+
+
+// ЗАПИСЬ В БРАУЗЕР
+
+function saveStatuses() {
+
+  localStorage.setItem(
+    storageKey,
+    JSON.stringify(statuses)
+  );
+
+}
+
+
+// ОБНОВЛЕНИЕ ЦВЕТОВ КАЛЕНДАРЯ
+
+function updateCalendar() {
+
+  const buttons = document.querySelectorAll(".day");
+
+  buttons.forEach(function(button) {
+
+    const day = Number(button.textContent);
+
+    button.classList.remove(
+      "viewed",
+      "started",
+      "completed"
     );
 
-    updateCalendar();
-    closePopup();
-
-  }
-
-  // Закрытие окна с сохранением просмотра
-
-  function closeWithoutChangingStatus() {
-
-    if (selectedDay !== null && !statuses[selectedDay]) {
-
-      statuses[selectedDay] = "viewed";
-
-      localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify(statuses)
-      );
-
-      updateCalendar();
-
+    if (statuses[day] === "viewed") {
+      button.classList.add("viewed");
     }
 
-    closePopup();
+    if (statuses[day] === "started") {
+      button.classList.add("started");
+    }
 
-  }
-
-  // Открытие дня
-
-  function openDay(day) {
-
-    selectedDay = day;
-
-    document.getElementById("card-title").textContent =
-      "День " + day;
-
-    document.getElementById("task-title").textContent =
-      "Задание дня " + day;
-
-    document.getElementById("task-text").textContent =
-      "Это тестовое задание дня " + day +
-      ". Позже здесь появится настоящее задание для твоего проекта.";
-
-    cardScreen.style.display = "block";
-    taskScreen.style.display = "none";
-
-    popup.style.display = "flex";
-
-  }
-
-  // Закрытие окна
-
-  function closePopup() {
-    popup.style.display = "none";
-    selectedDay = null;
-  }
-
-  // Нажатие на календарь
-
-  daysContainer.addEventListener("click", function(event) {
-
-    const button = event.target.closest(".day");
-
-    if (!button) return;
-
-    const day = Number(button.dataset.day);
-
-    if (day > currentDay) return;
-
-    openDay(day);
-
-  });
-
-  // Переход к заданию
-
-  document.getElementById("show-task").addEventListener("click", function() {
-
-    cardScreen.style.display = "none";
-    taskScreen.style.display = "block";
-
-  });
-
-  // Начать
-
-  document.getElementById("start-day").addEventListener("click", function() {
-    saveStatus("active");
-  });
-
-  // Выполнено
-
-  document.getElementById("done-day").addEventListener("click", function() {
-    saveStatus("done");
-  });
-
-  // Закрыть задание
-
-  document.getElementById("close-day").addEventListener("click", function() {
-    closeWithoutChangingStatus();
-  });
-
-  // Закрыть карту
-
-  document.getElementById("close-card").addEventListener("click", function() {
-    closeWithoutChangingStatus();
-  });
-
-  // Закрытие по фону
-
-  popup.addEventListener("click", function(event) {
-
-    if (event.target === popup) {
-      closeWithoutChangingStatus();
+    if (statuses[day] === "completed") {
+      button.classList.add("completed");
     }
 
   });
 
-  // Запуск
+}
 
-  createCalendar();
-  updateCalendar();
 
-})();
+// ЗАКРЫТИЕ ОКНА
+
+function closeModal() {
+
+  document.getElementById("taskModal").classList.remove("show");
+
+}
+
+
+// Закрыть при нажатии на затемнённый фон
+
+document.getElementById("taskModal").addEventListener(
+  "click",
+  function(event) {
+
+    if (event.target === this) {
+      closeModal();
+    }
+
+  }
+);
+
 </script>
 
 </body>
