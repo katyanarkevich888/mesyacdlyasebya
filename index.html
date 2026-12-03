@@ -75,8 +75,10 @@ body {
   font-size: clamp(12px, 3.5vw, 16px);
   font-weight: 600;
   cursor: pointer;
-  transition: 0.25s;
+  transition: background 0.25s, color 0.25s;
 }
+
+/* Лёгкое смещение кружков по краям */
 
 .day-row .day:first-child,
 .day-row .day:last-child {
@@ -118,21 +120,16 @@ body {
 
 .day.locked {
   cursor: default;
-  opacity: 1;
 }
 
-.day:not(.locked):hover {
-  filter: brightness(0.96);
-}
-
-/* Окно карты и задания */
+/* Окно дня */
 
 .popup {
   display: none;
   position: fixed;
   inset: 0;
   background: rgba(50,35,45,0.5);
-  z-index: 10;
+  z-index: 100;
   justify-content: center;
   align-items: center;
   padding: 18px;
@@ -155,7 +152,6 @@ body {
   width: 100%;
   aspect-ratio: 9 / 16;
   max-height: 42vh;
-  object-fit: cover;
   border-radius: 18px;
   background: linear-gradient(145deg, #f1dce7, #e5c4d6, #f8edf3);
   display: flex;
@@ -164,9 +160,8 @@ body {
   margin-bottom: 20px;
   color: #987482;
   font-size: 18px;
+  overflow: hidden;
 }
-
-/* Временно вместо настоящей метафорической карты */
 
 .card-placeholder {
   padding: 20px;
@@ -189,11 +184,6 @@ body {
   font-size: 16px;
   font-family: Georgia, serif;
   cursor: pointer;
-  transition: 0.2s;
-}
-
-.action-button:active {
-  transform: scale(0.98);
 }
 
 .start-button {
@@ -221,7 +211,6 @@ h2 {
   font-weight: normal;
   margin-top: 0;
 }
-
 </style>
 </head>
 
@@ -237,7 +226,7 @@ h2 {
 <div class="popup" id="popup">
   <div class="popup-content">
 
-    <!-- Сначала метафорическая карта -->
+    <!-- Метафорическая карта -->
 
     <div id="card-screen">
       <h2 id="card-title">День 1</h2>
@@ -250,16 +239,16 @@ h2 {
         </div>
       </div>
 
-      <button class="action-button start-button" onclick="showTask()">
+      <button class="action-button start-button" id="show-task">
         Перейти к заданию
       </button>
 
-      <button class="action-button back-button" onclick="closePopup()">
+      <button class="action-button back-button" id="close-card">
         Закрыть
       </button>
     </div>
 
-    <!-- Затем задание -->
+    <!-- Задание -->
 
     <div id="task-screen" style="display:none">
       <h2 id="task-title">Задание дня</h2>
@@ -268,15 +257,15 @@ h2 {
         Здесь будет задание этого дня.
       </div>
 
-      <button class="action-button start-button" onclick="setStatus('active')">
+      <button class="action-button start-button" id="start-day">
         Начать
       </button>
 
-      <button class="action-button done-button" onclick="setStatus('done')">
+      <button class="action-button done-button" id="done-day">
         Выполнено
       </button>
 
-      <button class="action-button close-button" onclick="setStatus('viewed')">
+      <button class="action-button close-button" id="close-day">
         Закрыть
       </button>
     </div>
@@ -285,154 +274,103 @@ h2 {
 </div>
 
 <script>
+(function() {
 
-// Текущий выбранный день
+  // Сегодняшняя дата
 
-let selectedDay = null;
+  const today = new Date();
+  const currentDay = today.getDate();
 
-// Сохраняем статусы в браузере
+  // Сохранение прогресса
 
-const STORAGE_KEY = "monthForMyselfStatuses";
+  const STORAGE_KEY = "monthForMyselfStatuses";
 
-let statuses = JSON.parse(
-  localStorage.getItem(STORAGE_KEY) || "{}"
-);
+  let statuses = {};
 
-// Определяем сегодняшний день
-
-const today = new Date();
-const currentDay = today.getDate();
-
-// Если сайт используется в другом месяце,
-// календарь пока всё равно содержит 31 день.
-
-const daysContainer = document.getElementById("days");
-
-// Количество дней в каждом ряду
-
-const rows = [5, 6, 7, 7, 6];
-
-let dayNumber = 1;
-
-// Создаём календарь
-
-rows.forEach(count => {
-
-  const row = document.createElement("div");
-  row.className = "day-row";
-
-  for (let i = 0; i < count; i++) {
-
-    const button = document.createElement("button");
-
-    button.className = "day";
-    button.textContent = dayNumber;
-
-    if (dayNumber > currentDay) {
-      button.classList.add("locked");
-      button.disabled = true;
-    }
-
-    button.addEventListener("click", () => {
-      if (dayNumber <= currentDay) {
-        openDay(Number(button.textContent));
-      }
-    });
-
-    row.appendChild(button);
-
-    dayNumber++;
+  try {
+    statuses = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+  } catch (error) {
+    statuses = {};
   }
 
-  daysContainer.appendChild(row);
-});
+  let selectedDay = null;
 
-// Обновляем цвет дней согласно статусу
+  const daysContainer = document.getElementById("days");
+  const popup = document.getElementById("popup");
 
-function updateCalendar() {
+  const cardScreen = document.getElementById("card-screen");
+  const taskScreen = document.getElementById("task-screen");
 
-  const buttons = document.querySelectorAll(".day");
+  // Создаём календарь
 
-  buttons.forEach(button => {
+  const rows = [5, 6, 7, 7, 6];
 
-    const day = Number(button.textContent);
-    const status = statuses[day];
+  let dayNumber = 1;
 
-    button.classList.remove("viewed", "active", "done");
+  rows.forEach(function(count) {
 
-    if (status === "viewed") {
-      button.classList.add("viewed");
+    const row = document.createElement("div");
+    row.className = "day-row";
+
+    for (let i = 0; i < count; i++) {
+
+      const button = document.createElement("button");
+
+      button.className = "day";
+      button.textContent = dayNumber;
+      button.type = "button";
+      button.dataset.day = dayNumber;
+
+      if (dayNumber > currentDay) {
+        button.classList.add("locked");
+        button.disabled = true;
+      }
+
+      row.appendChild(button);
+
+      dayNumber++;
     }
 
-    if (status === "active") {
-      button.classList.add("active");
-    }
-
-    if (status === "done") {
-      button.classList.add("done");
-    }
+    daysContainer.appendChild(row);
 
   });
-}
 
-// Открываем день
+  // Меняем цвет согласно статусу
 
-function openDay(day) {
+  function updateCalendar() {
 
-  selectedDay = day;
+    const buttons = document.querySelectorAll(".day");
 
-  document.getElementById("card-title").textContent =
-    "День " + day;
+    buttons.forEach(function(button) {
 
-  document.getElementById("task-title").textContent =
-    "Задание дня " + day;
+      const day = Number(button.dataset.day);
+      const status = statuses[day];
 
-  document.getElementById("card-screen").style.display = "block";
-  document.getElementById("task-screen").style.display = "none";
+      button.classList.remove("viewed", "active", "done");
 
-  document.getElementById("popup").style.display = "flex";
-}
+      if (status === "viewed") {
+        button.classList.add("viewed");
+      }
 
-// Переходим от карты к заданию
+      if (status === "active") {
+        button.classList.add("active");
+      }
 
-function showTask() {
+      if (status === "done") {
+        button.classList.add("done");
+      }
 
-  document.getElementById("card-screen").style.display = "none";
-  document.getElementById("task-screen").style.display = "block";
+    });
 
-  document.getElementById("task-text").textContent =
-    "Это тестовое задание дня " + selectedDay +
-    ". Позже здесь появится настоящее задание для твоего проекта.";
-}
+  }
 
-// Сохраняем статус дня
+  // Сохраняем статус
 
-function setStatus(status) {
+  function saveStatus(status) {
 
-  if (selectedDay === null) return;
+    if (selectedDay === null) return;
 
-  statuses[selectedDay] = status;
-
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify(statuses)
-  );
-
-  updateCalendar();
-
-  closePopup();
-}
-
-// Закрываем окно
-
-function closePopup() {
-
-  // Если день ещё не имеет статуса,
-  // отмечаем его как просмотренный.
-
-  if (selectedDay !== null && !statuses[selectedDay]) {
-
-    statuses[selectedDay] = "viewed";
+    statuses[selectedDay] = status;
 
     localStorage.setItem(
       STORAGE_KEY,
@@ -440,27 +378,97 @@ function closePopup() {
     );
 
     updateCalendar();
-  }
 
-  document.getElementById("popup").style.display = "none";
-
-  selectedDay = null;
-}
-
-// Закрытие по нажатию на затемнённый фон
-
-document.getElementById("popup").addEventListener("click", event => {
-
-  if (event.target === document.getElementById("popup")) {
     closePopup();
   }
 
-});
+  // Открываем день
 
-// Первоначальная отрисовка
+  function openDay(day) {
 
-updateCalendar();
-alert("Календарь работает!")
+    selectedDay = day;
+
+    document.getElementById("card-title").textContent =
+      "День " + day;
+
+    document.getElementById("task-title").textContent =
+      "Задание дня " + day;
+
+    document.getElementById("task-text").textContent =
+      "Это тестовое задание дня " + day +
+      ". Позже здесь появится настоящее задание для твоего проекта.";
+
+    cardScreen.style.display = "block";
+    taskScreen.style.display = "none";
+
+    popup.style.display = "flex";
+
+  }
+
+  // Обрабатываем клики по календарю
+
+  daysContainer.addEventListener("click", function(event) {
+
+    const button = event.target.closest(".day");
+
+    if (!button) return;
+
+    const day = Number(button.dataset.day);
+
+    if (day > currentDay) return;
+
+    openDay(day);
+
+  });
+
+  // Переходим к заданию
+
+  document.getElementById("show-task").addEventListener("click", function() {
+
+    cardScreen.style.display = "none";
+    taskScreen.style.display = "block";
+
+  });
+
+  // Кнопка Начать
+
+  document.getElementById("start-day").addEventListener("click", function() {
+    saveStatus("active");
+  });
+
+  // Кнопка Выполнено
+
+  document.getElementById("done-day").addEventListener("click", function() {
+    saveStatus("done");
+  });
+
+  // Кнопка Закрыть в задании
+
+  document.getElementById("close-day").addEventListener("click", function() {
+    saveStatus("viewed");
+  });
+
+  // Закрыть карту
+
+  document.getElementById("close-card").addEventListener("click", function() {
+    saveStatus("viewed");
+  });
+
+  // Закрытие по нажатию на затемнённый фон
+
+  popup.addEventListener("click", function(event) {
+
+    if (event.target === popup) {
+      saveStatus("viewed");
+    }
+
+  });
+
+  // Первоначальная отрисовка
+
+  updateCalendar();
+
+})();
 </script>
 
 </body>
