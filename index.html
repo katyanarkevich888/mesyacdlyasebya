@@ -17,7 +17,7 @@ body {
   background: #f9f3f5;
   display: flex;
   justify-content: center;
-  padding: 15px 8px;
+  padding: 10px 4px;
 }
 
 .calendar {
@@ -35,13 +35,13 @@ body {
 
 .days {
   position: absolute;
-  top: 31%;
-  left: 8%;
-  width: 84%;
-  height: 49%;
+  top: 33%;
+  left: 7%;
+  width: 86%;
+  height: 45%;
   display: flex;
   flex-direction: column;
-  justify-content: space-around;
+  justify-content: space-between;
   align-items: center;
 }
 
@@ -49,22 +49,23 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: clamp(5px, 1.8vw, 10px);
+  gap: clamp(4px, 1.5vw, 8px);
+  width: 100%;
 }
 
-.day-row:nth-child(1) { width: 68%; }
+.day-row:nth-child(1) { width: 66%; }
 .day-row:nth-child(2) { width: 82%; }
-.day-row:nth-child(3) { width: 96%; }
-.day-row:nth-child(4) { width: 96%; }
+.day-row:nth-child(3) { width: 100%; }
+.day-row:nth-child(4) { width: 100%; }
 .day-row:nth-child(5) { width: 82%; }
 
 .day {
-  flex: 0 0 clamp(29px, 8.5vw, 45px);
-  width: clamp(29px, 8.5vw, 45px);
-  aspect-ratio: 1 / 1;
+  flex: 0 0 clamp(28px, 8.5vw, 42px);
+  width: clamp(28px, 8.5vw, 42px);
+  aspect-ratio: 1;
   padding: 0;
   border-radius: 50%;
-  border: 1px solid rgba(255,255,255,0.9);
+  border: 1px solid rgba(255,255,255,0.95);
   background: rgba(255,239,244,0.9);
   color: #94747e;
   display: flex;
@@ -76,12 +77,22 @@ body {
   transition: background 0.2s, transform 0.2s;
 }
 
-.day:active {
-  transform: scale(0.92);
+.day-row .day:first-child,
+.day-row .day:last-child {
+  transform: translateY(5px);
+}
+
+.day-row .day:nth-child(2),
+.day-row .day:nth-last-child(2) {
+  transform: translateY(2px);
 }
 
 .day:hover {
   background: #f4dce8;
+}
+
+.day:active {
+  transform: scale(0.94);
 }
 
 .popup {
@@ -128,6 +139,7 @@ body {
   <img class="ball" src="i.webp" alt="Новогодний шар">
 
   <div class="days">
+
     <div class="day-row">
       <button class="day">1</button>
       <button class="day">2</button>
@@ -173,6 +185,7 @@ body {
       <button class="day">30</button>
       <button class="day">31</button>
     </div>
+
   </div>
 </div>
 
