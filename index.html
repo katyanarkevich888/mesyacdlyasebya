@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Месяц для себя</title>
+
   <style>
     * {
       box-sizing: border-box;
@@ -11,103 +12,31 @@
 
     body {
       margin: 0;
-      font-family: Georgia, serif;
-      background: #f5efe7;
-      color: #51463e;
-      text-align: center;
-      padding: 30px 20px;
-    }
-
-    .container {
-      max-width: 420px;
-      margin: 0 auto;
-    }
-
-    h1 {
-      font-size: 32px;
-      font-weight: normal;
-      margin-top: 40px;
-    }
-
-    .subtitle {
-      font-size: 16px;
-      line-height: 1.6;
-      margin: 20px 0 35px;
-      color: #786b60;
+      min-height: 100vh;
+      background: #f9f3f5;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 10px;
     }
 
     .calendar {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 9px;
-      margin-top: 30px;
+      width: 100%;
+      max-width: 500px;
+      text-align: center;
     }
 
-    .day {
-      background: #e6d9c9;
-      border-radius: 12px;
-      padding: 13px 0;
-      font-size: 15px;
-      border: none;
-      color: #51463e;
-    }
-
-    .day.active {
-      background: #b49b80;
-      color: white;
-      cursor: pointer;
-    }
-
-    .day.locked {
-      opacity: 0.45;
-    }
-
-    .note {
-      margin-top: 35px;
-      font-size: 14px;
-      color: #8a7b6e;
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
     }
   </style>
 </head>
+
 <body>
-  <div class="container">
-    <h1>Месяц для себя</h1>
-    <p class="subtitle">
-      Маленькие шаги к себе.<br>
-      Каждый день — возможность узнать себя немного лучше.
-    </p>
-
-    <h2>Декабрь</h2>
-
-    <div class="calendar" id="calendar"></div>
-
-    <p class="note">Твоё время. Твой путь. Твой месяц.</p>
-  </div>
-
-  <script>
-    const calendar = document.getElementById("calendar");
-    const today = new Date().getDate();
-
-    for (let day = 1; day <= 31; day++) {
-      const button = document.createElement("button");
-      button.className = "day";
-
-      if (day <= today) {
-        button.classList.add("active");
-      } else {
-        button.classList.add("locked");
-      }
-
-      button.textContent = day;
-
-      button.onclick = function() {
-        if (day <= today) {
-          alert("День " + day + ". Скоро здесь появится твоё задание и метафорическая карта.");
-        }
-      };
-
-      calendar.appendChild(button);
-    }
-  </script>
+  <main class="calendar">
+    <img src="i.webp" alt="Новогодний шар">
+  </main>
 </body>
 </html>
